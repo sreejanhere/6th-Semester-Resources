@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <meta name="description" content="Secure access to a curated digital resource." />
+  <title>The Resource Vault — Private Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <nav class="nav">
+      <a class="brand" href="#"><span class="brand-mark">V</span><span id="brandName">THE RESOURCE VAULT</span></a>
+      <span class="nav-note"><i></i> PRIVATE ACCESS</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE SOMETHING, JUST FOR YOU</div>
+      <h1>Good things<br>are worth <em>unlocking.</em></h1>
+      <p class="hero-copy">Get secure access to the complete resource folder. A simple one-time payment, then it lands straight in your inbox.</p>
+    </section>
+
+    <section class="access-card">
+      <div class="card-top">
+        <div>
+          <div class="step-label">01 <span>— YOUR DETAILS</span></div>
+          <h2>Where should we<br>send your access?</h2>
+        </div>
+        <div class="lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <form id="accessForm" novalidate>
+        <label for="name">YOUR NAME</label>
+        <input id="name" name="name" type="text" placeholder="How should we address you?" maxlength="80" autocomplete="name" required>
+        <label for="email">EMAIL ADDRESS</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" maxlength="150" autocomplete="email" required>
+
+        <div class="delivery-heading">
+          <label>02 — CHOOSE YOUR DELIVERY</label>
+          <span>Pick one</span>
+        </div>
+        <div class="delivery-options">
+          <label class="delivery-option selected">
+            <input type="radio" name="delivery" value="drive" checked>
+            <span class="option-icon drive-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m9 3 3.5 0 8 14h-4L9 3Z" fill="currentColor" opacity=".8"/><path d="M5.5 10 2 17h16l2-3.5H9.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 3 3.5 0 8 14" stroke="currentColor" stroke-width="1.5"/></svg>
+            </span>
+            <span class="option-copy"><strong>Google Drive link</strong><small>Get a private access link by email</small></span>
+            <span class="radio-dot"></span>
+          </label>
+          <label class="delivery-option">
+            <input type="radio" name="delivery" value="attachment">
+            <span class="option-icon mail-icon">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="option-copy"><strong>Folder via email</strong><small>Receive the folder as a ZIP attachment</small></span>
+            <span class="radio-dot"></span>
+          </label>
+        </div>
+
+        <div class="price-row">
+          <div><span class="price-caption">ONE-TIME ACCESS FEE</span><div class="price">₹300<span>.00</span></div></div>
+          <span class="secure-note"><svg viewBox="0 0 16 16" fill="none"><path d="M4 7V5a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="7" width="11" height="7" rx="2" stroke="currentColor" stroke-width="1.3"/></svg> Secure checkout</span>
+        </div>
+        <button class="pay-button" id="payButton" type="submit">
+          <span>Continue to payment</span><span class="button-arrow">↗</span>
+        </button>
+        <p class="fine-print">By continuing, you agree to receive the requested digital resource after successful payment verification.</p>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="trust-row">
+      <div><span class="trust-symbol">✳</span><span>One-time payment</span></div>
+      <div><span class="trust-symbol">⌁</span><span>Verified before delivery</span></div>
+      <div><span class="trust-symbol">◈</span><span>Sent to your email</span></div>
+    </section>
+    <footer><span>© <span id="year"></span> THE RESOURCE VAULT</span><span>MADE TO BE SIMPLE <b>·</b> BUILT TO BE SECURE</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
